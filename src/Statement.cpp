@@ -17,7 +17,7 @@ const std::string& Statement::text() const noexcept { return source_; }
 LetStatement::LetStatement(std::string source, std::string name, Expression* expr)
   : Statement(std::move(source)), name_(std::move(name)), expr_(expr) {}
 LetStatement::~LetStatement() {
-    delete expr_;
+  delete expr_;
 }
 
 void LetStatement::execute(VarState& state, Program&) const {
@@ -27,7 +27,7 @@ void LetStatement::execute(VarState& state, Program&) const {
 PrintStatement::PrintStatement(std::string source, Expression* expr)
   : Statement(std::move(source)), expr_(expr) {}
 PrintStatement::~PrintStatement() {
-    delete expr_;
+  delete expr_;
 }
 
 void PrintStatement::execute(VarState& state, Program&) const {

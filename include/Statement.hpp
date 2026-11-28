@@ -82,14 +82,14 @@ class IfStatement : public Statement {
 
 class RemStatement : public Statement {
  public:
-  RemStatement(std::string source);
+  explicit RemStatement(std::string source);
 
   void execute(VarState& state, Program& program) const override;
 };
 
 class EndStatement : public Statement {
  public:
-  EndStatement(std::string source);
+  explicit EndStatement(std::string source);
 
   void execute(VarState& state, Program& program) const override;
 };

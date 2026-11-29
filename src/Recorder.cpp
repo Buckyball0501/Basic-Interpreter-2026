@@ -47,7 +47,7 @@ void Recorder::clear() noexcept {
 
 void Recorder::printLines() const {
   for (auto it = lines_.begin(); it != lines_.end(); it++) {
-    std::cout << it->first << " " << it->second->text() << "\n";
+    std::cout << it->second->text() << "\n";
   }
 }
 

@@ -39,7 +39,7 @@ InputStatement::InputStatement(std::string source, std::string name)
 
 void InputStatement::execute(VarState& state, Program&) const {
   std::string input;
-  std::cout << "? ";
+  std::cout << " ? ";
   if (!std::getline(std::cin, input)) {
     throw BasicError("INVALID NUMBER");
   }

@@ -7,14 +7,14 @@
 
 Program::Program() : programCounter_(0), programEnd_(false) {}
 
-Program::void addStmt(int line, Statement* stmt) {
+void Program::addStmt(int line, Statement* stmt) {
   recorder_.add(line, stmt);
 }
-Program::void removeStmt(int line) {
+void Program::removeStmt(int line) {
   recorder_.remove(line);
 }
 
-Program::void run() {
+void Program::run() {
   resetAfterRun();
   int line = recorder_.nextLine(0);
   programCounter_ = line;
@@ -36,30 +36,30 @@ Program::void run() {
   }
   resetAfterRun();
 }
-Program::void list() const {
+void Program::list() const {
   recorder_.printLines();
 }
-Program::void clear() {
+void Program::clear() {
   recorder_.clear();
   vars_.clear();
   resetAfterRun();
 }
 
-Program::void execute(Statement* stmt) {
+void Program::execute(Statement* stmt) {
   stmt->execute(vars_, *this);
 }
 
-Program::int getPC() const noexcept {
+int Program::getPC() const noexcept {
   return programCounter_;
 }
-Program::void changePC(int line) {
+void Program::changePC(int line) {
   programCounter_ = line;
 }
-Program::void programEnd() {
+void Program::programEnd() {
   programEnd_ = true;
 }
 
-Program::void resetAfterRun() noexcept {
+void Program::resetAfterRun() noexcept {
   programCounter_ = 0;
   programEnd_ = false;
 }

@@ -38,25 +38,35 @@ InputStatement::InputStatement(std::string source, std::string name)
   : Statement(std::move(source)), name_(std::move(name)) {}
 
 void InputStatement::execute(VarState& state, Program&) const {
-  std::string input;
-  std::cout << " ? ";
-  if (!std::getline(std::cin, input)) {
-    throw BasicError("INVALID NUMBER");
-  }
-  if (!input.empty() && input.back() == '\r') {
-    input.pop_back();
-  }
-  try {
-    size_t pos = 0;
-    int value = std::stoi(input, &pos);
-    if (pos != input.size()) {
+  while (true) {
+    std::string input;
+    std::cout << " ? ";
+    if (!std::getline(std::cin, input)) {
       throw BasicError("INVALID NUMBER");
     }
-    state.setValue(name_, value);
-  } catch (const std::out_of_range&) {
-    throw BasicError("INVALID NUMBER");
-  } catch (const std::invalid_argument&) {
-    throw BasicError("INVALID NUMBER");
+    if (!input.empty() && input.back() == '\r') {
+      input.pop_back();
+    }
+    if (input.empty()) {
+        std::cout << "INVALID NUMBER\n";
+        continue;
+    }
+    try {
+      size_t pos = 0;
+      int value = std::stoi(input, &pos);
+      if (pos != input.size()) {
+        std::cout << "INVALID NUMBER\n";
+        continue;
+      }
+      state.setValue(name_, value);
+      break;
+    } catch (const std::out_of_range&) {
+      std::cout << "INVALID NUMBER\n";
+      continue;
+    } catch (const std::invalid_argument&) {
+      std::cout << "INVALID NUMBER\n";
+      continue;
+    }
   }
 }
 

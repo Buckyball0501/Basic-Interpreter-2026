@@ -57,7 +57,12 @@ int main() {
       } else {
         Statement* stmt = parsed.fetchStatement();
         if (stmt != nullptr) {
-          program.execute(stmt);
+          try {
+            program.execute(stmt);
+          } catch (...) {
+            delete stmt;
+            throw;
+          }
           delete stmt;
         }
       }

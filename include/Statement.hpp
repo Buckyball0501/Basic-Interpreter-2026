@@ -25,25 +25,23 @@ class Statement {
 // LetStatement, etc.
 class LetStatement : public Statement {
  public:
-  LetStatement(std::string source, std::string name, Expression* expr);
-  ~LetStatement() override;
+  LetStatement(std::string source, std::string name, std::unique_ptr<Expression> expr);
 
   void execute(VarState& state, Program& program) const override;
 
  private:
   std::string name_;
-  Expression* expr_;
+  std::unique_ptr<Expression> expr_;
 };
 
 class PrintStatement : public Statement {
  public:
-  PrintStatement(std::string source, Expression* expr);
-  ~PrintStatement() override;
+  PrintStatement(std::string source, std::unique_ptr<Expression> expr);
 
   void execute(VarState& state, Program& program) const override;
 
  private:
-  Expression* expr_;
+  std::unique_ptr<Expression> expr_;
 };
 
 class InputStatement : public Statement {
@@ -68,14 +66,13 @@ class GotoStatement : public Statement {
 
 class IfStatement : public Statement {
  public:
-  IfStatement(std::string source, Expression* left, char op, Expression* right, int targetLine);
-  ~IfStatement() override;
+  IfStatement(std::string source, std::unique_ptr<Expression> left, char op, std::unique_ptr<Expression> right, int targetLine);
 
   void execute(VarState& state, Program& program) const override;
 
  private:
-  Expression* left_;
-  Expression* right_;
+  std::unique_ptr<Expression> left_;
+  std::unique_ptr<Expression> right_;
   char op_;
   int targetLine_;
 };

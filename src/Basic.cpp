@@ -48,22 +48,16 @@ int main() {
       ParsedLine parsed = parser.parseLine(tokens, line);
       if (parsed.getLine().has_value()) {
         int line = parsed.getLine().value();
-        Statement* stmt = parsed.fetchStatement();
+        std::unique_ptr<Statement> stmt = parsed.fetchStatement();
         if (stmt != nullptr) {
-          program.addStmt(line, stmt);
+          program.addStmt(line, std::move(stmt));
         } else {
           program.removeStmt(line);
         }
       } else {
-        Statement* stmt = parsed.fetchStatement();
+        std::unique_ptr<Statement> stmt = parsed.fetchStatement();
         if (stmt != nullptr) {
-          try {
-            program.execute(stmt);
-          } catch (...) {
-            delete stmt;
-            throw;
-          }
-          delete stmt;
+          program.execute(stmt.get());
         }
       }
     } catch (const BasicError& e) {

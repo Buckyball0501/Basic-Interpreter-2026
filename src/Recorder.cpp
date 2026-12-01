@@ -3,26 +3,12 @@
 
 #include <iostream>
 
-Recorder::~Recorder() {
-    clear();
-}
-
-void Recorder::add(int line, Statement* stmt) {
-  auto it = lines_.find(line);
-  if (it == lines_.end()) {
-    lines_.emplace(line, stmt);
-  } else {
-    delete it->second;
-    it->second = stmt;
-  }
+void Recorder::add(int line, std::unique_ptr<Statement> stmt) {
+  lines_[line] = std::move(stmt);
 }
 
 void Recorder::remove(int line) {
-  auto it = lines_.find(line);
-  if (it != lines_.end()) {
-    delete it->second;
-    lines_.erase(it);
-  }
+  lines_.erase(line);
 }
 
 const Statement* Recorder::get(int line) const noexcept {
@@ -30,7 +16,7 @@ const Statement* Recorder::get(int line) const noexcept {
   if (it == lines_.end()) {
     return nullptr;
   } else {
-    return it->second;
+    return it->second.get();
   }
 }
 
@@ -39,9 +25,6 @@ bool Recorder::hasLine(int line) const noexcept {
 }
 
 void Recorder::clear() noexcept {
-  for (auto it = lines_.begin(); it != lines_.end(); it++) {
-    delete it->second;
-  }
   lines_.clear();
 }
 

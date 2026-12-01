@@ -14,21 +14,15 @@ Statement::Statement(std::string source) : source_(std::move(source)) {}
 const std::string& Statement::text() const noexcept { return source_; }
 
 // TODO: Imply interfaces declared in the Statement.hpp.
-LetStatement::LetStatement(std::string source, std::string name, Expression* expr)
-  : Statement(std::move(source)), name_(std::move(name)), expr_(expr) {}
-LetStatement::~LetStatement() {
-  delete expr_;
-}
+LetStatement::LetStatement(std::string source, std::string name, std::unique_ptr<Expression> expr)
+  : Statement(std::move(source)), name_(std::move(name)), expr_(std::move(expr)) {}
 
 void LetStatement::execute(VarState& state, Program&) const {
   state.setValue(name_, expr_->evaluate(state));
 }
 
-PrintStatement::PrintStatement(std::string source, Expression* expr)
-  : Statement(std::move(source)), expr_(expr) {}
-PrintStatement::~PrintStatement() {
-  delete expr_;
-}
+PrintStatement::PrintStatement(std::string source, std::unique_ptr<Expression> expr)
+  : Statement(std::move(source)), expr_(std::move(expr)) {}
 
 void PrintStatement::execute(VarState& state, Program&) const {
   std::cout << expr_->evaluate(state) << "\n";
@@ -77,13 +71,8 @@ void GotoStatement::execute(VarState&, Program& program) const {
   program.changePC(targetLine_);
 }
 
-IfStatement::IfStatement(std::string source, Expression* left, char op, Expression* right, int targetLine)
-  : Statement(std::move(source)), left_(left), right_(right), op_(op), targetLine_(targetLine) {}
-
-IfStatement::~IfStatement() {
-  delete left_;
-  delete right_;
-}
+IfStatement::IfStatement(std::string source, std::unique_ptr<Expression> left, char op, std::unique_ptr<Expression> right, int targetLine)
+  : Statement(std::move(source)), left_(std::move(left)), right_(std::move(right)), op_(op), targetLine_(targetLine) {}
 
 void IfStatement::execute(VarState& state, Program& program) const {
   int lhs = left_->evaluate(state);

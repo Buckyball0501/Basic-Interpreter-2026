@@ -43,6 +43,8 @@ class Parser {
   std::unique_ptr<Statement> parseIf(TokenStream& tokens, const std::string& originLine) const;
   std::unique_ptr<Statement> parseRem(TokenStream& tokens, const std::string& originLine) const;
   std::unique_ptr<Statement> parseEnd(TokenStream& tokens, const std::string& originLine) const;
+  std::unique_ptr<Statement> parseIndent(TokenStream& tokens, const std::string& originLine) const;
+  std::unique_ptr<Statement> parseDedent(TokenStream& tokens, const std::string& originLine) const;
 
   std::unique_ptr<Expression> parseExpression(TokenStream& tokens) const;
   std::unique_ptr<Expression> parseExpression(TokenStream& tokens, int precedence) const;

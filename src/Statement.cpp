@@ -105,3 +105,15 @@ EndStatement::EndStatement(std::string source) : Statement(std::move(source)) {}
 void EndStatement::execute(VarState&, Program& program) const {
   program.programEnd();
 }
+
+IndentStatement::IndentStatement(std::string source) : Statement(std::move(source)) {}
+
+void IndentStatement::execute(VarState& state, Program&) const {
+  state.indent();
+}
+
+DedentStatement::DedentStatement(std::string source) : Statement(std::move(source)) {}
+
+void DedentStatement::execute(VarState& state, Program&) const {
+  state.dedent();
+}

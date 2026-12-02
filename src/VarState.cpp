@@ -4,16 +4,35 @@
 
 #include "utils/Error.hpp"
 
+VarState::VarState() {
+  scopes.emplace_back();
+}
+
 void VarState::setValue(const std::string& name, int value) {
-  values_[name] = value;
+  scopes.back()[name] = value;
 }
 
 int VarState::getValue(const std::string& name) const {
-  auto it = values_.find(name);
-  if (it == values_.end()) {
-    throw BasicError("VARIABLE NOT DEFINED");
+  for (auto it = scopes.rbegin(); it != scopes.rend(); it++) {
+    if (it->find(name) != it->end()) {
+      return it->find(name)->second;
+    }
   }
-  return it->second;
+  throw BasicError("VARIABLE NOT DEFINED");
 }
 
-void VarState::clear() { values_.clear(); }
+void VarState::clear() {
+  scopes.clear();
+  scopes.emplace_back();
+}
+
+void VarState::indent() {
+  scopes.emplace_back();
+}
+
+void VarState::dedent() {
+  if (scopes.size() <= 1) {
+    throw BasicError("SCOPE UNDERFLOW");
+  }
+  scopes.pop_back();
+}

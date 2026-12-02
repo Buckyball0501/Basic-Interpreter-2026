@@ -41,6 +41,12 @@ int main() {
           case TokenType::HELP:
             //棍木
             continue;
+          case TokenType::INDENT:
+            program.execute(std::make_unique<IndentStatement>(line).get());
+            continue;
+          case TokenType::DEDENT:
+            program.execute(std::make_unique<DedentStatement>(line).get());
+            continue;
           default:
             break;
         }
